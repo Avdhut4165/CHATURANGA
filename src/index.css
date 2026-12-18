@@ -170,3 +170,4 @@ button { font: inherit; color: inherit; }
   .btn--big { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+@media (min-width: 1101px) and (max-height: 820px) { .die3d { --len: 82px; --s: 50px; --half: 25px; } .die3d__face b { font-size: 31px; } .die3d { margin: 6px 2px 2px; } }
