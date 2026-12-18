@@ -41,7 +41,7 @@ npm run preview  # serve the production build locally
 
 **Promotion:** a pawn reaching its far edge becomes an Elephant, Horse or Boat its owner has lost (never a King). If nothing is lost it waits there, immobile, and is promoted as soon as a matching piece is captured.
 
-**Controls:** click Roll Dice, click a glowing piece, click a highlighted destination. Skip buttons appear for unused dice. Escape closes dialogs. Squares are buttons, so Tab and Enter also work. Settings: sound effects and legal-move hints.
+**Controls:** press Space or click Roll Dice, click a glowing piece, click a highlighted destination. Skip buttons appear for unused dice. Escape closes dialogs. Squares are buttons, so Tab and Enter also work. Settings: sound effects and legal-move hints.
 
 ## Starting position (verified from the physical board)
 

@@ -14,13 +14,14 @@ describe('UI playthrough', () => {
     fireEvent.click(screen.getByText('Roll Dice'));
     await waitFor(() => expect(screen.getByText('Skip 5')).toBeTruthy(), { timeout: 3000 });
     const sq = (n: string) => document.querySelector(`[data-square="${n}"]`)!;
-    expect(sq('b2').className).toContain('sq--movable');
-    expect(sq('a2').className).not.toContain('sq--movable'); // horse is not allowed by a 5
+    const pc = (n: string) => document.querySelector(`.pc[data-at="${n}"]`);
+    expect(pc('b2')!.className).toContain('pc--movable');
+    expect(pc('a2')!.className).not.toContain('pc--movable'); // horse is not allowed by a 5
     fireEvent.click(sq('b2'));
     expect(sq('c2').className).toContain('sq--legal');
     fireEvent.click(sq('c2'));
-    expect(sq('c2').querySelector('svg')).not.toBeNull();
-    expect(sq('b2').querySelector('svg')).toBeNull();
+    expect(pc('c2')).not.toBeNull();
+    expect(pc('b2')).toBeNull();
     expect(screen.getByText(/Yellow Pawn b2→c2/)).toBeTruthy();
   });
   it('lets Escape close dialogs', () => {

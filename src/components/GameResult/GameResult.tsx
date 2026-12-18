@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import type { GameState, PlayerNames } from '../../types/game.types';
 import { PLAYERS, TURN_ORDER } from '../../engine/pieces';
 import { countPieces } from '../../engine/board';
@@ -6,9 +7,11 @@ import { MoveHistory } from '../MoveHistory/MoveHistory';
 
 export function GameResult({ state, names, onAgain, onMenu }: { state: GameState; names: PlayerNames; onAgain: () => void; onMenu: () => void }) {
   const team = state.winner!;
+  const bits = useMemo(() => Array.from({ length: 44 }, (_, i) => ({ l: (i * 37) % 100, d: (i % 11) * 0.18, s: 2.4 + (i % 5) * 0.5, c: ['#ff9933', '#ffffff', '#138808', '#f3d98b'][i % 4] })), []);
   const members = TURN_ORDER.filter(p => PLAYERS[p].team === team).map(p => names[p]).join(' & ');
   return (
     <Modal title={`Team ${team} Wins!`} wide>
+      <div className="confetti" aria-hidden>{bits.map((b, i) => <i key={i} style={{ left: `${b.l}%`, background: b.c, animationDelay: `${b.d}s`, animationDuration: `${b.s}s` }} />)}</div>
       <p className="result__sub">{members} hold the crown.</p>
       <table className="stats">
         <thead><tr><th>Player</th><th>Team</th><th>Status</th><th>Captures</th><th>Points</th><th>Pieces left</th></tr></thead>

@@ -6,7 +6,7 @@ import { faceAngle, targetAngle } from '../../utils/diceAngle';
 
 const FACES: DieValue[] = [2, 3, 4, 5];
 
-/** A traditional four-sided "stick" die: ivory faces 2,3,4,5 with gold inlay and gold end caps. */
+/** A traditional four-sided "stick" die: ivory faces 2,3,4,5 with gold inlay and brass end caps. */
 function Die({ angle, dim }: { angle: number; dim: boolean }) {
   return (
     <div className={`die3d ${dim ? 'die3d--dim' : ''}`}>
@@ -37,8 +37,8 @@ export function DicePanel({ state, rolling, faces, names, noMoves, onRoll, onSki
   const remainingSet = [...new Set(state.remaining)];
   const showResult = !!state.rolled && !rolling;
   return (
-    <section className="dice" aria-label="Dice">
-      <div className="dice__row">
+    <section className="tray" aria-label="Dice">
+      <div className="tray__felt">
         {[0, 1].map(i => (
           <div key={i} className="die-wrap" aria-label={showResult ? `Die ${i + 1}: ${state.rolled![i]}` : `Die ${i + 1}`}>
             <Die angle={angles[i]} dim={showResult && used[i]} />
@@ -48,17 +48,18 @@ export function DicePanel({ state, rolling, faces, names, noMoves, onRoll, onSki
           </div>
         ))}
       </div>
-      <button className="btn btn--roll" disabled={!canRoll} onClick={onRoll}>{rolling ? 'Rolling…' : 'Roll Dice'}</button>
-      <p className="dice__info">
-        {state.phase === 'move' && remainingSet.length
-          ? <>{state.remaining.length} move{state.remaining.length > 1 ? 's' : ''} left</>
-          : state.phase === 'roll' ? `${names[state.currentPlayer]} to roll` : 'Turn complete'}
-      </p>
-      {state.phase === 'move' && !state.pendingPromotions.length && (
-        <div className="dice__skip">
-          {remainingSet.map(v => <button key={v} className={`btn btn--ghost ${noMoves ? 'btn--pulse' : ''}`} onClick={() => onSkip(v)}>Skip {v}</button>)}
-        </div>
-      )}
+      <div className="tray__ctl">
+        <button className="btn btn--roll" disabled={!canRoll} onClick={onRoll}>{rolling ? 'Rolling…' : 'Roll Dice'}</button>
+        <p className="tray__info">
+          {state.phase === 'move' && remainingSet.length ? `${state.remaining.length} move${state.remaining.length > 1 ? 's' : ''} left`
+            : state.phase === 'roll' ? (canRoll ? `${names[state.currentPlayer]} · press Space` : `${names[state.currentPlayer]} to roll`) : 'Turn complete'}
+        </p>
+        {state.phase === 'move' && !state.pendingPromotions.length && (
+          <div className="dice__skip">
+            {remainingSet.map(v => <button key={v} className={`btn btn--ghost btn--sm ${noMoves ? 'btn--pulse' : ''}`} onClick={() => onSkip(v)}>Skip {v}</button>)}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
